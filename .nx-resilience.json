@@ -1,0 +1,31 @@
+{
+  "version": 13,
+  "files": {
+    "src/app/resilience/contracts.ts": "8aa8b979bd120d3c63c20f1f173b62e67c20dab6fa98cba6ec846acc65f760fd",
+    "src/app/resilience/settings.ts": "2d2b636d63d5a4eca3e7c38f5b9855f61d956222418548e43a74b1d04f9fd187",
+    "src/app/resilience/availability.ts": "87e402acb64922148c336ee805edba699e267b230550659443eabd5c45f0e486",
+    "src/app/resilience/lifecycle.ts": "ca48a53428343059578b6d3774d530b3ba72ac0b65acf4e2eb177cf9f66a9c21",
+    "src/app/resilience/opossum-executor.ts": "f3873985f33d97677c7bf278e637d2dc47c02f0cfcbf6a1c1e27517d2e32b302",
+    "src/app/resilience/mysql-session.ts": "d0db0ddace2a8d9dcb7a561e12cc6b375095d8caa825089b584f82eb55b0cc57",
+    "src/app/resilience/typeorm-repositories.ts": "1ee377267f9ea500b29002d236b669d53379f568d91c7fe0232ae26e484dfa82",
+    "src/app/resilience/tenant-schema.migration.ts": "d35db1c5827154786f6eb0f31fca12ceeac828d53286581650318566e60e10fd",
+    "src/app/resilience/mysql-pool-factory.ts": "8e4ed0e43ee6907c336921f30b6ef2a23f7767de79427c025c029bc01b1e1ad5",
+    "src/app/resilience/tenant-pool-registry.ts": "e09f562d5fa1dfb071acd38161b163cd2944211ae28e1af5836c3791d8dc19bf",
+    "src/app/resilience/persistence-http.filter.ts": "cba2a0261afa8bb3ccd94be0941ec4268b3df0e8f93fb1e2adc94d3c12908009",
+    "src/app/resilience/resilience.module.ts": "9791030afb2a551a85daea6d1b2ea35515c04537bfed70f10eee14dffb9d278a",
+    ".env.example": "0dd574a6e4954cc406af99b70b7f02a8eae8263236b0972b717f04053d3ff45b",
+    "src/app/modules/tenancy/tenant-connections.service.ts": "ba7189bef14b55f0081527dd7e1e151a87c9edda243b53321c8edbbf22e96a18",
+    "src/app/modules/users/services/users.service.ts": "1556c19f272f425150416dbaf581d6816d71bb00932f371708475cc50400b515",
+    "src/app/modules/roles/services/roles.service.ts": "a647d5f909d1d0a0d463b2203fa34199da54d76e9aa51750ab83d6e939a607c5",
+    "src/app/modules/auth/services/auth.service.ts": "b569cc46f219a1fe123025e776247d1683f91c3d0434fee1e857b77b55c0de47",
+    "src/app/modules/tenancy/tenancy.module.ts": "47136af1c2f3add58f03060b4e34b77f466300254fc4115548d726d05804430a",
+    "src/app/modules/tenancy/services/tenancy.service.ts": "a8d744f6f9816feeb43c40e055ea513910aaaa3bffd1cbebe822e3dde547aa70",
+    "src/app.module.ts": "de4f89ebdba747d7bb163fecde8720da59b88427278c417b8766d01e2bb29abc",
+    "src/app/monitoring/persistence-telemetry.ts": "f06ee18d5a44757aaa319c56aa691f0a97c8e753875d09a00041c94aa6820c3a",
+    "src/app/monitoring/database-probe.ts": "ca6f85272115acad232c73dda2b686cc09359b42dc6416a2d827389170309fc5",
+    "src/app/monitoring/tenant-metrics.ts": "aa83666301fb0b527da7295938deeb3fa11b79c0231c94b627592a73910d25b3",
+    "src/app/monitoring/monitoring.module.ts": "ab17acce438b716ed62cf0174e2f752ee940508c2aa6e7cc153872f8b9431ea8",
+    ".nx-tenant-monitoring.json": "5d0fe2365e2665c683bd74a5d11053723f9af451672e7245d170504dc6797dec",
+    "src/main.ts": "d3cb54b5089b7e6d7cc97c48df4f0c649c285157a26fde4b1cab0d2e3d567581"
+  }
+}

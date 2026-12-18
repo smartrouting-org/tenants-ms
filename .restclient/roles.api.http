@@ -1,0 +1,93 @@
+# Roles: crear primero los tenants (tenants.api.http).
+# Después de createRole, crear y autenticar STAFF en users.api.http.
+# Volver aquí y ejecutar loginStaff para obtener roleId en este archivo.
+# Dejar deleteRole para después de asignar el rol y probar autenticación.
+@baseUrl = http://localhost:5000
+@tenant = tenant1
+@ownerEmail = owner_a@example.com
+@ownerPassword = OwnerPass123!
+@staffEmail = staff@example.com
+@userPassword = UserPass123!
+@roleName = STAFF
+@ownerToken = {{loginOwner.response.body.$.access_token}}
+@staffToken = {{loginStaff.response.body.$.access_token}}
+@roleId = {{loginStaff.response.body.$.user.roles[0].id}}
+
+### Login auxiliar del propietario — 201
+# @name loginOwner
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ownerEmail}}",
+  "password": "{{ownerPassword}}"
+}
+
+### Listar roles iniciales — 200, debe existir GENERAL
+# La primera petición al tenant crea su base y sus tablas; puede tardar.
+# @name listInitialRoles
+GET {{baseUrl}}/{{tenant}}/api/roles
+Authorization: Bearer {{ownerToken}}
+Accept: application/json
+
+### Crear STAFF — 201
+# @name createRole
+POST {{baseUrl}}/{{tenant}}/api/roles
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+{
+  "name": "{{roleName}}",
+  "description": "Personal interno"
+}
+
+### Login auxiliar de STAFF — 201; obtiene staffToken y roleId
+# Ejecutar después de crear STAFF en users.api.http.
+# @name loginStaff
+POST {{baseUrl}}/{{tenant}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{staffEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Consultar STAFF por ID — 200
+# @name getRole
+GET {{baseUrl}}/{{tenant}}/api/roles/{{roleId}}
+Authorization: Bearer {{staffToken}}
+Accept: application/json
+
+### Actualizar STAFF — 200
+# @name updateRole
+PATCH {{baseUrl}}/{{tenant}}/api/roles/{{roleId}}
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+{
+  "name": "{{roleName}}",
+  "description": "Personal actualizado"
+}
+
+### Rol inexistente — 404
+# @name unknownRole
+GET {{baseUrl}}/{{tenant}}/api/roles/2147483647
+Authorization: Bearer {{ownerToken}}
+Accept: application/json
+
+### Desactivar STAFF — 200 (baja lógica)
+# @name deleteRole
+DELETE {{baseUrl}}/{{tenant}}/api/roles/{{roleId}}
+Authorization: Bearer {{ownerToken}}
+
+### Consultar el rol desactivado — 404
+# @name getInactiveRole
+GET {{baseUrl}}/{{tenant}}/api/roles/{{roleId}}
+Authorization: Bearer {{ownerToken}}
+Accept: application/json
+
+### Listar roles activos — 200, solo GENERAL
+# @name listActiveRoles
+GET {{baseUrl}}/{{tenant}}/api/roles
+Authorization: Bearer {{ownerToken}}
+Accept: application/json

@@ -1,0 +1,64 @@
+# Tenants: crear y listar. Ejecutar las peticiones en orden.
+# Cada tenant usa un esquema con prefijo tenant_ y una cuenta MySQL exclusiva.
+@baseUrl = http://localhost:5000
+@tenant = tenant1
+@otherTenant = tenant2
+@ownerEmail = owner_a@example.com
+@otherOwnerEmail = owner_b@example.com
+@ownerPassword = OwnerPass123!
+@dbHost = mysql
+@dbPort = 3306
+@dbUser = tenant1_user
+@otherDbUser = tenant2_user
+@ownerToken = {{loginOwner.response.body.$.access_token}}
+
+### Crear tenant principal — 201
+# @name createTenant
+# @prompt password Contraseña nueva para el usuario exclusivo de este tenant
+POST {{baseUrl}}/api/tenants
+Content-Type: application/json
+
+{
+  "name": "{{tenant}}",
+  "email": "{{ownerEmail}}",
+  "password": "{{ownerPassword}}",
+  "dbHost": "{{dbHost}}",
+  "dbName": "tenant_{{tenant}}",
+  "dbUser": "{{dbUser}}",
+  "dbPassword": "{{password}}",
+  "dbPort": "{{dbPort}}"
+}
+
+### Crear segundo tenant para comprobar aislamiento — 201
+# @name createOtherTenant
+# @prompt password Contraseña nueva para el usuario exclusivo de este tenant
+POST {{baseUrl}}/api/tenants
+Content-Type: application/json
+
+{
+  "name": "{{otherTenant}}",
+  "email": "{{otherOwnerEmail}}",
+  "password": "{{ownerPassword}}",
+  "dbHost": "{{dbHost}}",
+  "dbName": "tenant_{{otherTenant}}",
+  "dbUser": "{{otherDbUser}}",
+  "dbPassword": "{{password}}",
+  "dbPort": "{{dbPort}}"
+}
+
+### Login auxiliar del propietario — 201
+# Ejecutar aquí para obtener el token de este archivo.
+# @name loginOwner
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ownerEmail}}",
+  "password": "{{ownerPassword}}"
+}
+
+### Listar tenants — 200
+# @name listTenants
+GET {{baseUrl}}/api/tenants
+Authorization: Bearer {{ownerToken}}
+Accept: application/json

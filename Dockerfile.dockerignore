@@ -1,0 +1,10 @@
+**/node_modules
+**/.git
+**/docker/mysql
+**/.env
+**/.env.*
+!**/.env.example
+**/generated/prisma
+.nx
+dist
+coverage

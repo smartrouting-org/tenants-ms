@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Tenancy {
+  id         Int      @id @default(autoincrement())
+  name       String   @unique @db.VarChar(255)
+  dbHost     String   @db.VarChar(255)
+  dbName     String   @db.VarChar(255)
+  dbUser     String   @db.VarChar(255)
+  dbPassword String   @db.VarChar(255)
+  dbPort     String   @db.VarChar(255)
+  email      String   @unique @db.VarChar(60)
+  password   String   @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@map("tenancy")
+}

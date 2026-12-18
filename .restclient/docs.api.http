@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:5000
+
+### Swagger UI — 200, HTML
+# @name swaggerUi
+GET {{baseUrl}}/docs/
+Accept: text/html
+
+### Documento OpenAPI — 200, JSON
+# @name openApi
+GET {{baseUrl}}/docs-json
+Accept: application/json

@@ -1,0 +1,69 @@
+# Autenticación: registrar primero los tenants y usuarios en sus archivos.
+@baseUrl = http://localhost:5000
+@tenant = restclient_demo_a
+@otherTenant = restclient_demo_b
+@ownerEmail = owner_a@example.com
+@ownerPassword = OwnerPass123!
+@staffEmail = staff@example.com
+@userEmail = user@example.com
+@userPassword = UserPass123!
+
+### Login del propietario — 201, access_token y rol TENANT
+# @name loginOwner
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ownerEmail}}",
+  "password": "{{ownerPassword}}"
+}
+
+### Login del usuario STAFF — 201
+# @name loginStaff
+POST {{baseUrl}}/{{tenant}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{staffEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Login del usuario GENERAL — 201
+# @name loginUser
+POST {{baseUrl}}/{{tenant}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Comprobar aislamiento: usuario de otro tenant — 401
+# @name loginWrongTenant
+POST {{baseUrl}}/{{otherTenant}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{staffEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Contraseña incorrecta — 401
+# @name loginWrongPassword
+POST {{baseUrl}}/{{tenant}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{staffEmail}}",
+  "password": "incorrect-password"
+}
+
+### Propietario inexistente — 401
+# @name loginUnknownOwner
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "missing@example.com",
+  "password": "{{ownerPassword}}"
+}

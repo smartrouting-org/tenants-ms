@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "files": {
+    "src/app/monitoring/persistence-telemetry.ts": "f06ee18d5a44757aaa319c56aa691f0a97c8e753875d09a00041c94aa6820c3a",
+    "src/app/monitoring/database-probe.ts": "ca6f85272115acad232c73dda2b686cc09359b42dc6416a2d827389170309fc5",
+    "src/app/monitoring/tenant-metrics.ts": "aa83666301fb0b527da7295938deeb3fa11b79c0231c94b627592a73910d25b3",
+    "src/app/monitoring/monitoring.module.ts": "ab17acce438b716ed62cf0174e2f752ee940508c2aa6e7cc153872f8b9431ea8"
+  }
+}

@@ -1,0 +1,145 @@
+# Usuarios: crear primero los tenants y el rol STAFF (roles.api.http).
+# Usar el mismo @tenant en tenants.api.http, roles.api.http y este archivo.
+# Ejecutar los logins auxiliares de este archivo antes de usar tokens e IDs.
+# Dejar las bajas para el final del flujo completo (ver README.md).
+@baseUrl = http://localhost:5000
+@tenant = tenant1
+@otherTenant = tenant2
+@ownerEmail = owner_a@example.com
+@ownerPassword = OwnerPass123!
+@staffEmail = staff@example.com
+@userEmail = user@example.com
+@userPassword = UserPass123!
+@roleName = STAFF
+@ownerToken = {{loginOwner.response.body.$.access_token}}
+@userToken = {{loginUser.response.body.$.access_token}}
+@staffId = {{loginStaff.response.body.$.user.id}}
+@userId = {{loginUser.response.body.$.user.id}}
+@roleId = {{loginStaff.response.body.$.user.roles[0].id}}
+
+### Login auxiliar del propietario — 201
+# @name loginOwner
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ownerEmail}}",
+  "password": "{{ownerPassword}}"
+}
+
+### Crear usuario con STAFF — 201
+# roles recibe nombres de roles existentes.
+# Si falta STAFF en este tenant: 400. Si el email ya existe: 409.
+# @name createStaff
+POST {{baseUrl}}/{{tenant}}/api/users
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+{
+  "firstname": "Ana",
+  "lastname": "Staff",
+  "email": "{{staffEmail}}",
+  "password": "{{userPassword}}",
+  "roles": ["{{roleName}}"]
+}
+
+### Login auxiliar de STAFF — 201; obtiene staffId y roleId
+# @name loginStaff
+POST {{baseUrl}}/{{tenant}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{staffEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Crear usuario con GENERAL por defecto — 201
+# @name createUser
+POST {{baseUrl}}/{{tenant}}/api/users
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+{
+  "firstname": "Juan",
+  "lastname": "Usuario",
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Login auxiliar de GENERAL — 201; obtiene userToken y userId
+# @name loginUser
+POST {{baseUrl}}/{{tenant}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Listar usuarios — 200, dos usuarios con sus roles y sin password
+# @name listUsers
+GET {{baseUrl}}/{{tenant}}/api/users
+Authorization: Bearer {{userToken}}
+Accept: application/json
+
+### Asignar STAFF al usuario GENERAL — 201, true
+# @name assignRole
+POST {{baseUrl}}/{{tenant}}/api/users/setRole/{{userId}}/{{roleId}}
+Authorization: Bearer {{ownerToken}}
+
+### Comprobar asignación — 200, el usuario tendrá GENERAL y STAFF
+# @name listUsersAfterAssignment
+GET {{baseUrl}}/{{tenant}}/api/users
+Authorization: Bearer {{ownerToken}}
+Accept: application/json
+
+### Comprobar aislamiento — 200, [] en el segundo tenant
+# @name listOtherTenantUsers
+GET {{baseUrl}}/{{otherTenant}}/api/users
+Authorization: Bearer {{ownerToken}}
+Accept: application/json
+
+### Tenant inexistente — 400
+# @name unknownTenant
+GET {{baseUrl}}/restclient_tenant_inexistente/api/users
+Accept: application/json
+
+### Falta el tenant — 400
+# @name missingTenant
+GET {{baseUrl}}/api/users
+Accept: application/json
+
+### Email inválido — 400
+# @name invalidUser
+POST {{baseUrl}}/{{tenant}}/api/users
+Authorization: Bearer {{ownerToken}}
+Content-Type: application/json
+
+{
+  "firstname": "Test",
+  "lastname": "Invalid",
+  "email": "not-an-email",
+  "password": "{{userPassword}}"
+}
+
+### Desactivar usuario GENERAL — 200
+# @name deleteUser
+DELETE {{baseUrl}}/{{tenant}}/api/users/{{userId}}
+Authorization: Bearer {{ownerToken}}
+
+### Desactivar usuario STAFF — 200
+# @name deleteStaff
+DELETE {{baseUrl}}/{{tenant}}/api/users/{{staffId}}
+Authorization: Bearer {{ownerToken}}
+
+### Comprobar estado INACTIVE — 200
+# El listado incluye usuarios activos e inactivos.
+# @name listUsersAfterDeletion
+GET {{baseUrl}}/{{tenant}}/api/users
+Authorization: Bearer {{ownerToken}}
+Accept: application/json
+
+### Desactivar nuevamente el mismo usuario — 404
+# @name deleteUserAgain
+DELETE {{baseUrl}}/{{tenant}}/api/users/{{userId}}
+Authorization: Bearer {{ownerToken}}
